@@ -23,6 +23,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
 </head>
 <body>
+  <audio id="bg-music" src="../bg.mp3" loop preload="auto"></audio>
+  <div id="now-playing" aria-live="polite"></div>
+
   <nav id="navbar">
     <div class="nav-left"><a href="../">OSMAN.SYS</a></div>
     <div class="nav-links">
@@ -31,6 +34,7 @@
     </div>
     <div class="nav-right">
       <button class="theme-btn tooltip" data-tip="Change theme" onclick="cycleTheme()">[ theme ]</button>
+      <button class="sound-btn tooltip" data-tip="Toggle music" onclick="toggleMusic()" id="music-btn">&#9835; OFF</button>
     </div>
   </nav>
 
@@ -63,138 +67,10 @@
           re-derived this same result several times over the years, each time in a more general
           way &mdash; from the sum-of-small-steps approximation the textbooks use, to ordinary
           single-variable calculus, to the vector calculus version that doesn't care what path you
-          take. Now I'm near the end of college, and a high-school student from a community I
-          mentor in asked me the exact same question that tripped up my 11th-grade class. That's
-          what finally got me to write this down properly.
-        </p>
-
-        <h2><span class="prompt">$</span> the question</h2>
-
-        <p>
-          Her name is Amna. She was working through Halliday, Resnick &amp; Krane's gravitation
-          chapter and got stuck on the same thing I did: if <em>U = &minus;GMm/r</em>, why is it
-          negative? She had the standard answer &mdash; "we set U = 0 at infinity, so everything
-          closer is negative" &mdash; but that felt like a definition, not a reason. And she had a
-          sharper follow-up most people don't think to ask: what if the distance isn't infinite,
-          just some large finite distance out in space &mdash; is it <em>still</em> negative, and
-          why?
-        </p>
-
-        <p>Here's that exchange, more or less as it happened.</p>
-
-        <h2><span class="prompt">$</span> cat amna-exchange.txt</h2>
-
-        <div class="transcript">
-          <div class="transcript-label">WhatsApp &mdash; MIT/NUST high-school mentoring community</div>
-
-          <div class="transcript-msg them">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Amna</span>
-            </div>
-            <div class="transcript-text">AOA, myself amna  currently a student. recently i have been studying gravitation from HRK and i am stuck with this one concept. why is the potential energy negative? as we know that U= -GMm/r ....now i do have the concept that at infinity we take PE to be 0 and that is why the PE initial gets negative and hence in the formula there is a negative sign . but what if the distance is finite like in outerspace but finite ..will it still be negative and why? and secondly i read that it is negative because the gravitational force is attractive . this concept is really bothering me . i watched multiple videos and did my own research on it too but i am unable to reach a conclusion . so it would be kind of you if you could help me out.</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-            </div>
-            <div class="transcript-text">Wa alaikum as salam
-I really should write a writeup about this. It troubled me and everyone who has gone through fsc physics
-But the simple answer is that potential energy needs a reference point. It always exists relative to something. To illustrate the point, I'll discuss this with a uniform gravitational field close to earth
-Like the potential energy U = mgh is perfectly valid for uniform field relative to the energy of a mass sitting at h=0
-So we say that at height h for mass m, potential energy is mgh more than if the same object was sitting at h=0
-This reference point can be anything. We could say that the zero point of potential energy is at h=10. And then the formula would become U=mg(h-10)
-At h=0, potential energy in this case would be -10mg
-Despite what it says, it doesn't mean that the object now literally has negative energy
-That would be absurd. It just means it is less than the reference point that we have picked
-The reason this reference point is necessary for potential energy and not for something like kinetic energy is because of the definition of potential energy. Potential energy is the energy required to move an object (charge or mass) from some reference point to the point where it is at. Notice that for the concept of potential energy to make sense, this reference point must exist
-On the bright side, it doesn't matter much where you choose the reference point. The difference in potential energies will always be the same and that is what matters when we are doing calculations using energy conservation. Let us try to find the speed of a mass m falling from height h when it reaches the ground with two different reference points discussed previously:
-
-Reference point 1: zero at h = 0 (ground level)
-Initial PE at height h: U1 = mgh
-Final PE at ground: U2 = 0
-Energy conservation:
-KE1 + U1 = KE2 + U2
-0 + mgh = (1/2)mv^2 + 0
-v = sqrt(2gh)
-
-Reference point 2: zero at h = 10
-Initial PE at height h: U1 = mg(h - 10)
-Final PE at ground (h = 0): U2 = mg(0 - 10) = -10mg
-Energy conservation:
-KE1 + U1 = KE2 + U2
-0 + mg(h - 10) = (1/2)mv^2 + (-10mg)
-mgh - 10mg = (1/2)mv^2 - 10mg
-mgh = (1/2)mv^2
-v = sqrt(2gh)
-
-You get same answer both times.</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-              <span class="transcript-time">8:32 PM</span>
-            </div>
-            <div class="transcript-text">The important thing is that everyone agrees on a single reference point and we stay consistent. If we changed the reference point midway through the calculations above, you would get the wrong answer</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-              <span class="transcript-time">8:36 PM</span>
-            </div>
-            <div class="transcript-text">Now let us come to U, technically we could use the ground as the reference point. We would need to know the earth's radius every time but it works. In that case, the formula for potential energy would be
-U(r) = GMm(1/R_planet - 1/r)</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-              <span class="transcript-time">8:40 PM</span>
-            </div>
-            <div class="transcript-text">granted, this is not as elegant but it might more sense than negative energy. So why don't we use it? because physicists like point masses. It makes life so much easier and you need not worry about the size in your calculations but I digress</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-              <span class="transcript-time">8:44 PM</span>
-            </div>
-            <div class="transcript-text">Since your main question is why potential energy is negative at a finite distance, you need to recall the definition of potential energy. It is the work done by an external force working against gravity to bring an object from reference point(infinite distance) to this finite distance. Because gravity is doing the work here (the object is moving towards gravity), the work done by this hypothetical external force is actually negative acc to W = F \dot d</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-              <span class="transcript-time">8:46 PM</span>
-            </div>
-            <div class="transcript-text">Another equivalent and easier way of saying this is that potential energy is the energy gained by an object when it moves from the reference point to the point you are calculating the PE at. If the object came from an infinitely far away, it obviously lost the potential energy to come down to a closer, finite distance</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-              <span class="transcript-time">8:51 PM</span>
-            </div>
-            <div class="transcript-text">To your question of whether we do it because the gravity is an attractive force, the answer is yes assuming we always pick infinitely far away as being the reference point. You can change the signs in the integration and I believe you would get, U = GMm/r in case of a hypothetical 'positive' gravity. And intuitively, it checks out, the external force would have to do positive work and put in the effort to bring m closer to M from infinity and that work would be the potential energy.</div>
-          </div>
-
-          <div class="transcript-msg">
-            <div class="transcript-meta">
-              <span class="transcript-sender">Osman Siddique</span>
-              <span class="transcript-time">8:52 PM</span>
-            </div>
-            <div class="transcript-text">Hope this helped and feel free to ask any questions that you may have</div>
-          </div>
-        </div>
-
-        <p>
-          That got her unstuck. But re-reading it later, I wanted to actually show the two things
-          I'd just asserted in prose &mdash; that reference points wash out of any real
-          calculation, and that the negative sign falls straight out of the definition of work
-          &mdash; instead of just telling her to trust me. So here's the same argument again, with
-          the equations actually written as equations.
+          take. What finally got me to sit down and write it all out properly was answering this
+          exact question, again, for a high-school student in a community I mentor in &mdash; on
+          the spot, in whatever plaintext math you can type into a chat box. This is that, done
+          right, with equations instead of typed-out approximations.
         </p>
 
         <h2><span class="prompt">$</span> reference points, typeset</h2>
@@ -257,7 +133,7 @@ U(r) = GMm(1/R_planet - 1/r)</div>
           where the minus sign just says the force points inward, back toward the planet, for
           every \(r\). \(g\) itself is just this force divided by \(m\), and it's clearly not
           constant &mdash; it falls off as \(1/r^2\). So &mdash; same logic as before &mdash; pick
-          a reference point and go. The one Amna's book skips over as an option: use the planet's
+          a reference point and go. The one most textbooks skip over as an option: use the planet's
           own surface, \(r = R\), as the zero.
         </p>
         <p>
@@ -272,7 +148,7 @@ U(r) = GMm(1/R_planet - 1/r)</div>
         <p>and with \(U(R) = 0\),</p>
         <p>\[ U(r) = GMm\left(\frac{1}{R} - \frac{1}{r}\right) \]</p>
         <p>
-          exactly the formula from the transcript. Nothing negative in sight, and it's perfectly
+          exactly the formula I gave her. Nothing negative in sight, and it's perfectly
           usable &mdash; you just have to carry the planet's radius \(R\) around in every
           calculation. That's the real reason this convention loses out, more than any elegance
           argument: \(R\) is a property of <em>this specific lump of rock</em>, not of the
@@ -303,7 +179,7 @@ U(r) = GMm(1/R_planet - 1/r)</div>
           section.
         </p>
         <p>
-          Now, the direct answer to Amna's actual question &mdash; is it still negative at some
+          Now, the actual question &mdash; is it still negative at some
           large but finite distance out in space, and does that trace back to gravity being
           attractive? Both yes, and they're really the same fact. \(U(r) = -GMm/r\) is negative
           for every finite \(r > 0\); it only reaches \(0\) in the limit \(r \to \infty\). Think of
@@ -415,7 +291,7 @@ U(r) = GMm(1/R_planet - 1/r)</div>
         <p>\[ \Delta W_{R \to \infty} = \frac{GMm}{R} \]</p>
         <p>
           &mdash; the work needed to remove the mass from the surface out to infinity. The book
-          then makes the same move Amna and I both had to sit with: this is work done <em>against</em>
+          then makes the same move that trips everyone up at first: this is work done <em>against</em>
           gravity, so by the definition of potential energy it's recorded with a minus sign,
           giving \(U = -GMm/R\) at the surface, and \(U(r) = -GMm/r\) in general. No limits, no
           derivatives &mdash; just a clever choice of average and a sum that collapses on itself.
@@ -476,8 +352,11 @@ U(r) = GMm(1/R_planet - 1/r)</div>
         </p>
 
         <div class="essay-sign-off">
-          Hope this helped &mdash; and if you're Amna reading this later, feel free to ask any
-          questions you may have. Anyone else too.
+          If none of the machinery above sticks, keep the two things underneath it: potential
+          energy isn't a property of an object, it's a statement relative to some reference point
+          you had to pick &mdash; and once that reference point is infinity, "negative" just means
+          "closer than infinitely far away," which, for anything gravity actually attracts, is
+          everywhere. The formula follows from that, not the other way around.
         </div>
 
       </div>

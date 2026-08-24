@@ -20,6 +20,9 @@
   <link rel="stylesheet" href="notes.css">
 </head>
 <body>
+  <audio id="bg-music" src="../bg.mp3" loop preload="auto"></audio>
+  <div id="now-playing" aria-live="polite"></div>
+
   <nav id="navbar">
     <div class="nav-left"><a href="../">OSMAN.SYS</a></div>
     <div class="nav-links">
@@ -27,6 +30,7 @@
     </div>
     <div class="nav-right">
       <button class="theme-btn tooltip" data-tip="Change theme" onclick="cycleTheme()">[ theme ]</button>
+      <button class="sound-btn tooltip" data-tip="Toggle music" onclick="toggleMusic()" id="music-btn">&#9835; OFF</button>
     </div>
   </nav>
 
@@ -36,8 +40,7 @@
         <span class="prompt">$</span> ls ~/notes
       </div>
       <p class="notes-intro">
-        Long-form write-ups — things I keep re-deriving or re-explaining for people, finally
-        written down properly, with the actual math instead of hand-waving.
+        Consolidation of my words that may be useful.
       </p>
       <div class="notes-grid">
         <a class="note-card" href="why-is-gravitational-pe-negative.html">

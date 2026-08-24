@@ -71,6 +71,29 @@ function toggleSound() {
 }
 
 // ========== 2. BACKGROUND MUSIC ==========
+// This is a static multi-page site, not an SPA — a navigation always
+// tears down the <audio> element and rebuilds a new one on the next
+// page. True gapless playback across that isn't possible without
+// turning the whole site into an SPA. What IS possible, and what this
+// does: persist on/off *and* playback position to localStorage (shared
+// with notes/notes.js), so the next page's audio element picks up
+// within a couple seconds of where the last one left off, instead of
+// jumping back to the start of the track every time you follow a link.
+const MUSIC_KEY = 'osmansys_music_on';
+const MUSIC_POS_KEY = 'osmansys_music_pos';
+function getStoredMusicPref() {
+  try { return localStorage.getItem(MUSIC_KEY) === '1'; } catch (e) { return false; }
+}
+function setStoredMusicPref(on) {
+  try { localStorage.setItem(MUSIC_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ }
+}
+function getStoredMusicPos() {
+  try { return parseFloat(localStorage.getItem(MUSIC_POS_KEY)) || 0; } catch (e) { return 0; }
+}
+function setStoredMusicPos(t) {
+  try { localStorage.setItem(MUSIC_POS_KEY, String(t)); } catch (e) { /* ignore */ }
+}
+
 const bgMusic = document.getElementById('bg-music');
 const BG_MUSIC_VOL = 0.15; // low, ambient
 let musicOn = false;
@@ -93,12 +116,32 @@ function showMusicCredit() {
   musicCreditTimer = setTimeout(() => el.classList.remove('show'), 4000);
 }
 
+// Save roughly every 2s while playing, and on the way out (pagehide
+// fires reliably on navigation, unlike beforeunload on mobile).
+setInterval(() => { if (musicOn && !bgMusic.paused) setStoredMusicPos(bgMusic.currentTime); }, 2000);
+window.addEventListener('pagehide', () => { if (musicOn) setStoredMusicPos(bgMusic.currentTime); });
+
+function seekToStoredPosition() {
+  const pos = getStoredMusicPos();
+  if (!pos) return;
+  if (bgMusic.readyState >= 1) { // HAVE_METADATA — duration is known
+    bgMusic.currentTime = pos % (bgMusic.duration || Infinity);
+  } else {
+    bgMusic.addEventListener('loadedmetadata', () => {
+      bgMusic.currentTime = pos % (bgMusic.duration || Infinity);
+    }, { once: true });
+  }
+}
+
 function startMusic() {
   bgMusic.volume = BG_MUSIC_VOL;
+  seekToStoredPosition();
   const p = bgMusic.play();
-  if (p && p.catch) p.catch(() => {}); // ignore autoplay rejection
+  if (p && p.catch) p.catch(() => {}); // autoplay can still be blocked; the
+                                        // gesture handler below retries it
   musicOn = true;
   musicStarted = true;
+  setStoredMusicPref(true);
   setMusicLabel();
   showMusicCredit();
 }
@@ -107,6 +150,7 @@ function toggleMusic() {
   if (musicOn) {
     bgMusic.pause();
     musicOn = false;
+    setStoredMusicPref(false);
     setMusicLabel();
   } else {
     startMusic();
@@ -114,14 +158,18 @@ function toggleMusic() {
 }
 
 // Browsers block autoplay-with-sound until a user gesture — kick the
-// music off on the first interaction (unless the user already muted it).
+// music off on the first interaction (unless the user already muted it,
+// or it's already actually playing — checking bgMusic.paused rather than
+// just musicStarted means a blocked autoplay attempt gets retried here
+// instead of being permanently given up on).
 function primeMusicOnFirstGesture(e) {
-  if (musicStarted) return;
-  window.removeEventListener('pointerdown', primeMusicOnFirstGesture);
-  window.removeEventListener('keydown', primeMusicOnFirstGesture);
+  if (musicOn && !bgMusic.paused) return;
+  if (!getStoredMusicPref()) return;
   // If the first gesture IS the music button, let its own handler decide
   // (otherwise we'd start here and the button click would toggle it back off).
   if (e && e.target && e.target.closest && e.target.closest('#music-btn')) return;
+  window.removeEventListener('pointerdown', primeMusicOnFirstGesture);
+  window.removeEventListener('keydown', primeMusicOnFirstGesture);
   startMusic();
 }
 window.addEventListener('pointerdown', primeMusicOnFirstGesture);
@@ -286,10 +334,24 @@ document.addEventListener('click', (e) => {
 });
 
 // ========== 9. LINK HOVER SOUNDS ==========
+// Several of these elements shift slightly on :hover (translateY, a
+// glow shadow) via a CSS transition. That shift moves the element out
+// from under the still-stationary cursor mid-transition, which the
+// browser reads as a genuine mouseout+mouseover — so a plain "target
+// matches the selector" check fires the beep 2-3 times per hover.
+// Tracking the actual hovered element (not just re-checking the
+// selector) collapses that back down to once per real entry.
+let hoverSoundEl = null;
 document.addEventListener('mouseover', (e) => {
-  if (e.target.matches('a, button, .project-card, .stat-box, .timeline-item')) {
-    playBeep(600, 0.03, 0.03);
-  }
+  const el = e.target.closest('a, button, .project-card, .stat-box, .timeline-item');
+  if (!el || el === hoverSoundEl) return;
+  hoverSoundEl = el;
+  playBeep(600, 0.03, 0.03);
+});
+document.addEventListener('mouseout', (e) => {
+  if (!hoverSoundEl) return;
+  const el = e.target.closest('a, button, .project-card, .stat-box, .timeline-item');
+  if (el === hoverSoundEl && !el.contains(e.relatedTarget)) hoverSoundEl = null;
 });
 
 // ========== 10. KONAMI CODE ==========
@@ -587,4 +649,6 @@ window.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initSnakeDpad();
   if (IS_TOUCH) document.body.classList.add('touch'); // in case body wasn't ready earlier
+  setMusicLabel();
+  if (getStoredMusicPref()) startMusic(); // carried over from a previous page (e.g. /notes/)
 });

@@ -9,8 +9,8 @@
      2. Notes index (listing cards)
      3. Essay chrome (header, meta)
      4. Essay prose (readable body font)
-     5. Transcript block
      6. KaTeX overrides
+     6b. Theme-tinted prose color
      7. Citation / source box
      8. Diagram
      9. Footer
@@ -115,11 +115,17 @@ main {
 }
 
 /* ========== 4. ESSAY PROSE ========== */
+/* Deliberately NOT var(--fg)/var(--fg-bright) here — those are saturated
+   neon, fine for short chrome labels but fatiguing across paragraphs of
+   serif body text. Prose gets its own quiet, theme-tinted off-white
+   instead (see the per-theme overrides further down), reserving the
+   full neon for headers/accents where it reads as a deliberate accent
+   rather than the thing you're trying to read for ten minutes. */
 .essay-body {
   font-family: Literata, Georgia, 'Times New Roman', serif;
   font-size: 19px;
   line-height: 1.75;
-  color: var(--fg);
+  color: #cfd8cf;
   max-width: 680px;
 }
 
@@ -152,8 +158,10 @@ main {
   margin: 30px 0 14px;
 }
 
-.essay-body strong { color: var(--fg-bright); }
-.essay-body em { color: var(--fg-bright); }
+/* Let Literata's actual bold/italic glyphs carry the emphasis instead of
+   another jolt of saturated color. */
+.essay-body strong { color: inherit; }
+.essay-body em { color: inherit; }
 
 .essay-body a {
   color: var(--accent);
@@ -179,67 +187,30 @@ main {
   font-size: 15px;
 }
 
-/* ========== 5. TRANSCRIPT BLOCK ========== */
-.transcript {
-  border: 1px solid var(--fg-dim);
-  background: rgba(255, 255, 255, 0.015);
-  padding: 22px 22px 6px;
-  margin: 30px 0 36px;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.transcript-label {
-  font-family: var(--font-pixel);
-  font-size: 10px;
-  color: var(--fg-dim);
-  letter-spacing: 1px;
-  margin-bottom: 18px;
-}
-
-.transcript-msg {
-  margin-bottom: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
-}
-
-.transcript-msg:last-child { border-bottom: none; }
-
-.transcript-meta {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
-
-.transcript-sender {
-  color: var(--accent);
-  font-weight: bold;
-}
-
-.transcript-msg.them .transcript-sender { color: var(--fg-bright); }
-
-.transcript-time {
-  color: var(--fg-dim);
-  font-size: 12px;
-}
-
-.transcript-text {
-  color: var(--fg);
-  white-space: pre-line;
-}
-
 /* ========== 6. KATEX OVERRIDES ========== */
-/* KaTeX defaults to black glyphs — make it inherit the theme instead,
-   and let display equations sit comfortably in the dark, narrow column. */
-.essay-body .katex { color: var(--fg-bright); font-size: 1.08em; }
+/* KaTeX defaults to black glyphs — make it inherit the same quiet prose
+   tone as the surrounding text (not the neon fg-bright), so an equation
+   sits in a paragraph instead of flashing out of it. */
+.essay-body .katex { color: #cfd8cf; font-size: 1.08em; }
 .essay-body .katex-display {
   margin: 12px 0 28px;
   padding: 4px 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+/* ========== 6b. THEME-TINTED PROSE COLOR ========== */
+/* The quiet prose color above is a fixed off-white-green so it works by
+   default; these keep it coordinated (still soft, never neon) when the
+   theme cycler switches to amber/blue/pink. */
+body.theme-amber .essay-body,
+body.theme-amber .essay-body .katex { color: #e2d6c1; }
+
+body.theme-blue .essay-body,
+body.theme-blue .essay-body .katex { color: #c9d8e0; }
+
+body.theme-pink .essay-body,
+body.theme-pink .essay-body .katex { color: #e2cdd8; }
 
 /* ========== 7. CITATION / SOURCE BOX ========== */
 .source-box {
@@ -310,5 +281,4 @@ main {
 @media (max-width: 700px) {
   .essay-title { font-size: 17px; }
   .essay-body { font-size: 17px; }
-  .transcript { padding: 16px 14px 4px; font-size: 14px; }
 }
