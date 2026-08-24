@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Is Gravitational Potential Energy Negative? | OSMAN.SYS</title>
+  <meta name="description" content="On reference points, the sign in U = -GMm/r, and the three different ways I've derived it over the years.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OSMAN.SYS">
+  <meta property="og:title" content="Why Is Gravitational Potential Energy Negative?">
+  <meta property="og:description" content="On reference points, the sign in U = -GMm/r, and the three different ways I've derived it over the years.">
+  <meta property="og:url" content="https://osman.siddiquer.com/notes/why-is-gravitational-pe-negative.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Share+Tech+Mono&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="notes.css">
+
+  <!-- KaTeX, for real typeset equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left"><a href="../">OSMAN.SYS</a></div>
+    <div class="nav-links">
+      <a href="../">home</a>
+      <a href="./">notes</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn tooltip" data-tip="Change theme" onclick="cycleTheme()">[ theme ]</button>
+    </div>
+  </nav>
+
+  <main>
+    <article id="essay" class="visible">
+      <header class="essay-header">
+        <div class="essay-date">Aug 2026</div>
+        <h1 class="essay-title">Why Is Gravitational Potential Energy Negative?</h1>
+        <p class="essay-subtitle">On reference points, the sign in U = &minus;GMm/r, and the three different ways I've derived it over the years.</p>
+      </header>
+
+      <div class="essay-body">
+
+        <p>
+          Ever since I started prepping for IPhO, I got in the habit of deriving everything from
+          scratch instead of just trusting the formula sheet. This was before even 11th grade, so
+          when school got to a concept my textbook covered with a simplified, calculus-free
+          explanation, I'd often get stuck on the gaps &mdash; the parts left out because the full
+          treatment needed calculus, or was just judged too hard for the chapter. I distinctly
+          remember burning over 20 minutes of my physics teacher's online lecture during COVID,
+          holding up the class, because his explanation (and the book's) for why gravitational
+          potential energy carries a negative sign was full of holes. To this day I have to give
+          credit where it's due: my 11th-grade KPK textbook actually pulled off a rigorous,
+          calculus-free derivation of it. It still kind of baffles me that they managed it &mdash;
+          most sources don't.
+        </p>
+
+        <p>
+          I'd probably have forgotten all this if the question didn't keep resurfacing. I've
+          re-derived this same result several times over the years, each time in a more general
+          way &mdash; from the sum-of-small-steps approximation the textbooks use, to ordinary
+          single-variable calculus, to the vector calculus version that doesn't care what path you
+          take. Now I'm near the end of college, and a high-school student from a community I
+          mentor in asked me the exact same question that tripped up my 11th-grade class. That's
+          what finally got me to write this down properly.
+        </p>
+
+        <h2><span class="prompt">$</span> the question</h2>
+
+        <p>
+          Her name is Amna. She was working through Halliday, Resnick &amp; Krane's gravitation
+          chapter and got stuck on the same thing I did: if <em>U = &minus;GMm/r</em>, why is it
+          negative? She had the standard answer &mdash; "we set U = 0 at infinity, so everything
+          closer is negative" &mdash; but that felt like a definition, not a reason. And she had a
+          sharper follow-up most people don't think to ask: what if the distance isn't infinite,
+          just some large finite distance out in space &mdash; is it <em>still</em> negative, and
+          why?
+        </p>
+
+        <p>Here's that exchange, more or less as it happened.</p>
+
+        <h2><span class="prompt">$</span> cat amna-exchange.txt</h2>
+
+        <div class="transcript">
+          <div class="transcript-label">WhatsApp &mdash; MIT/NUST high-school mentoring community</div>
+
+          <div class="transcript-msg them">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Amna</span>
+            </div>
+            <div class="transcript-text">AOA, myself amna  currently a student. recently i have been studying gravitation from HRK and i am stuck with this one concept. why is the potential energy negative? as we know that U= -GMm/r ....now i do have the concept that at infinity we take PE to be 0 and that is why the PE initial gets negative and hence in the formula there is a negative sign . but what if the distance is finite like in outerspace but finite ..will it still be negative and why? and secondly i read that it is negative because the gravitational force is attractive . this concept is really bothering me . i watched multiple videos and did my own research on it too but i am unable to reach a conclusion . so it would be kind of you if you could help me out.</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+            </div>
+            <div class="transcript-text">Wa alaikum as salam
+I really should write a writeup about this. It troubled me and everyone who has gone through fsc physics
+But the simple answer is that potential energy needs a reference point. It always exists relative to something. To illustrate the point, I'll discuss this with a uniform gravitational field close to earth
+Like the potential energy U = mgh is perfectly valid for uniform field relative to the energy of a mass sitting at h=0
+So we say that at height h for mass m, potential energy is mgh more than if the same object was sitting at h=0
+This reference point can be anything. We could say that the zero point of potential energy is at h=10. And then the formula would become U=mg(h-10)
+At h=0, potential energy in this case would be -10mg
+Despite what it says, it doesn't mean that the object now literally has negative energy
+That would be absurd. It just means it is less than the reference point that we have picked
+The reason this reference point is necessary for potential energy and not for something like kinetic energy is because of the definition of potential energy. Potential energy is the energy required to move an object (charge or mass) from some reference point to the point where it is at. Notice that for the concept of potential energy to make sense, this reference point must exist
+On the bright side, it doesn't matter much where you choose the reference point. The difference in potential energies will always be the same and that is what matters when we are doing calculations using energy conservation. Let us try to find the speed of a mass m falling from height h when it reaches the ground with two different reference points discussed previously:
+
+Reference point 1: zero at h = 0 (ground level)
+Initial PE at height h: U1 = mgh
+Final PE at ground: U2 = 0
+Energy conservation:
+KE1 + U1 = KE2 + U2
+0 + mgh = (1/2)mv^2 + 0
+v = sqrt(2gh)
+
+Reference point 2: zero at h = 10
+Initial PE at height h: U1 = mg(h - 10)
+Final PE at ground (h = 0): U2 = mg(0 - 10) = -10mg
+Energy conservation:
+KE1 + U1 = KE2 + U2
+0 + mg(h - 10) = (1/2)mv^2 + (-10mg)
+mgh - 10mg = (1/2)mv^2 - 10mg
+mgh = (1/2)mv^2
+v = sqrt(2gh)
+
+You get same answer both times.</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+              <span class="transcript-time">8:32 PM</span>
+            </div>
+            <div class="transcript-text">The important thing is that everyone agrees on a single reference point and we stay consistent. If we changed the reference point midway through the calculations above, you would get the wrong answer</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+              <span class="transcript-time">8:36 PM</span>
+            </div>
+            <div class="transcript-text">Now let us come to U, technically we could use the ground as the reference point. We would need to know the earth's radius every time but it works. In that case, the formula for potential energy would be
+U(r) = GMm(1/R_planet - 1/r)</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+              <span class="transcript-time">8:40 PM</span>
+            </div>
+            <div class="transcript-text">granted, this is not as elegant but it might more sense than negative energy. So why don't we use it? because physicists like point masses. It makes life so much easier and you need not worry about the size in your calculations but I digress</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+              <span class="transcript-time">8:44 PM</span>
+            </div>
+            <div class="transcript-text">Since your main question is why potential energy is negative at a finite distance, you need to recall the definition of potential energy. It is the work done by an external force working against gravity to bring an object from reference point(infinite distance) to this finite distance. Because gravity is doing the work here (the object is moving towards gravity), the work done by this hypothetical external force is actually negative acc to W = F \dot d</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+              <span class="transcript-time">8:46 PM</span>
+            </div>
+            <div class="transcript-text">Another equivalent and easier way of saying this is that potential energy is the energy gained by an object when it moves from the reference point to the point you are calculating the PE at. If the object came from an infinitely far away, it obviously lost the potential energy to come down to a closer, finite distance</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+              <span class="transcript-time">8:51 PM</span>
+            </div>
+            <div class="transcript-text">To your question of whether we do it because the gravity is an attractive force, the answer is yes assuming we always pick infinitely far away as being the reference point. You can change the signs in the integration and I believe you would get, U = GMm/r in case of a hypothetical 'positive' gravity. And intuitively, it checks out, the external force would have to do positive work and put in the effort to bring m closer to M from infinity and that work would be the potential energy.</div>
+          </div>
+
+          <div class="transcript-msg">
+            <div class="transcript-meta">
+              <span class="transcript-sender">Osman Siddique</span>
+              <span class="transcript-time">8:52 PM</span>
+            </div>
+            <div class="transcript-text">Hope this helped and feel free to ask any questions that you may have</div>
+          </div>
+        </div>
+
+        <p>
+          That got her unstuck. But re-reading it later, I wanted to actually show the two things
+          I'd just asserted in prose &mdash; that reference points wash out of any real
+          calculation, and that the negative sign falls straight out of the definition of work
+          &mdash; instead of just telling her to trust me. So here's the same argument again, with
+          the equations actually written as equations.
+        </p>
+
+        <h2><span class="prompt">$</span> reference points, typeset</h2>
+
+        <p>
+          Take a uniform field near Earth's surface, where \(g\) doesn't meaningfully change over
+          the heights you care about. Pick ground level, \(h = 0\), as the zero of potential
+          energy. Then a mass \(m\) at height \(h\) has
+        </p>
+        <p>\[ U(h) = mgh \]</p>
+        <p>
+          Nothing sacred about \(h=0\) as the zero point &mdash; it's just convenient. If instead
+          we declared the zero to sit at \(h = 10\), the formula shifts to
+        </p>
+        <p>\[ U(h) = mg(h - 10) \]</p>
+        <p>
+          and now a mass sitting right at the ground, \(h=0\), has \(U = -10mg\). That's not the
+          object secretly carrying negative energy &mdash; it's the object sitting <em>below</em>
+          whatever point we arbitrarily decided to call zero. Move the zero, and the number
+          changes; nothing physical does.
+        </p>
+        <p>
+          Watch that this is actually true by finding the speed of a mass dropped from height
+          \(h\), once with each reference point. First, the natural choice, zero at the ground:
+        </p>
+        <p>\[
+          \begin{aligned}
+            U_1 &= mgh, \quad U_2 = 0 \\
+            KE_1 + U_1 &= KE_2 + U_2 \\
+            0 + mgh &= \tfrac{1}{2}mv^2 + 0 \\
+            v &= \sqrt{2gh}
+          \end{aligned}
+        \]</p>
+        <p>Now the awkward choice, zero at \(h=10\):</p>
+        <p>\[
+          \begin{aligned}
+            U_1 &= mg(h-10), \quad U_2 = mg(0-10) = -10mg \\
+            KE_1 + U_1 &= KE_2 + U_2 \\
+            0 + mg(h-10) &= \tfrac{1}{2}mv^2 - 10mg \\
+            mgh &= \tfrac{1}{2}mv^2 \\
+            v &= \sqrt{2gh}
+          \end{aligned}
+        \]</p>
+        <p>
+          Same answer. It has to be &mdash; only <em>differences</em> in potential energy are
+          physical, and the constant offset between the two conventions (\(10mg\), here) cancels
+          on both sides of energy conservation no matter what it is. The only rule is that you
+          can't switch reference points mid-calculation, or that cancellation breaks.
+        </p>
+
+        <h2><span class="prompt">$</span> gravity at a finite distance</h2>
+
+        <p>
+          \(U = mgh\) only holds close to the surface, where the field is roughly uniform. Once
+          you're far enough out that \(g\) itself changes with distance, you need the real,
+          inverse-square version. A mass \(m\) at distance \(r\) from a planet of mass \(M\) feels
+        </p>
+        <p>\[ F(r) = -\frac{GMm}{r^2} \]</p>
+        <p>
+          where the minus sign just says the force points inward, back toward the planet, for
+          every \(r\). \(g\) itself is just this force divided by \(m\), and it's clearly not
+          constant &mdash; it falls off as \(1/r^2\). So &mdash; same logic as before &mdash; pick
+          a reference point and go. The one Amna's book skips over as an option: use the planet's
+          own surface, \(r = R\), as the zero.
+        </p>
+        <p>
+          Potential energy is defined so that moving an object costs (or releases) exactly the
+          work done <em>against</em> the force field:
+        </p>
+        <p>\[ U(r) - U(R) = -\int_R^r F(r')\, dr' \]</p>
+        <p>Carrying out the integral,</p>
+        <p>\[
+          -\int_R^r \left(-\frac{GMm}{r'^2}\right) dr' \;=\; GMm\int_R^r \frac{dr'}{r'^2} \;=\; GMm\left[-\frac{1}{r'}\right]_R^r \;=\; GMm\left(\frac{1}{R} - \frac{1}{r}\right)
+        \]</p>
+        <p>and with \(U(R) = 0\),</p>
+        <p>\[ U(r) = GMm\left(\frac{1}{R} - \frac{1}{r}\right) \]</p>
+        <p>
+          exactly the formula from the transcript. Nothing negative in sight, and it's perfectly
+          usable &mdash; you just have to carry the planet's radius \(R\) around in every
+          calculation. That's the real reason this convention loses out, more than any elegance
+          argument: \(R\) is a property of <em>this specific lump of rock</em>, not of the
+          two-body problem you're actually trying to solve. Swap the planet for a different one,
+          or ask about the potential energy between two point masses that don't have a "surface"
+          at all, and the formula stops making sense as written.
+        </p>
+        <p>
+          Send the reference point to \(r \to \infty\) instead &mdash; a choice that costs
+          nothing, since gravity is negligible there for <em>any</em> \(M\) &mdash; and the
+          formula stops caring about any particular body's size:
+        </p>
+        <p>\[
+          U(r) - U(\infty) = -\int_\infty^r F(r')\, dr' = GMm\left[-\frac{1}{r'}\right]_\infty^r = GMm\left(\frac{1}{r} - 0\right) = \frac{GMm}{r}
+        \]</p>
+        <p>and with \(U(\infty) = 0\),</p>
+        <p>\[ U(r) = -\frac{GMm}{r} \]</p>
+        <p>
+          There's the sign. And notice the two formulas agree with each other up to a constant, exactly
+          the way the \(mgh\) example did:
+        </p>
+        <p>\[
+          \underbrace{-\frac{GMm}{r}}_{\text{ref. at }\infty} \;-\; \underbrace{\left(-\frac{GMm}{R}\right)}_{\text{ref. at }\infty,\ \text{evaluated at } R} \;=\; GMm\left(\frac{1}{R}-\frac{1}{r}\right) \;=\; \underbrace{U(r)}_{\text{ref. at }R}
+        \]</p>
+        <p>
+          Same physics, two constants apart &mdash; the shift is exactly \(U(R)\) measured on the
+          infinity-referenced scale, which is precisely the reference-point rule from the last
+          section.
+        </p>
+        <p>
+          Now, the direct answer to Amna's actual question &mdash; is it still negative at some
+          large but finite distance out in space, and does that trace back to gravity being
+          attractive? Both yes, and they're really the same fact. \(U(r) = -GMm/r\) is negative
+          for every finite \(r > 0\); it only reaches \(0\) in the limit \(r \to \infty\). Think of
+          it operationally: \(U(r)\) is the work some external agent would have to do to hold the
+          mass steady while <em>lowering</em> it, quasi-statically, from infinity down to \(r\).
+          Because gravity pulls inward and the object is moving inward, gravity itself does
+          <em>positive</em> work over that trip &mdash; which means the restraining external
+          force, pointing the opposite way, does <em>negative</em> work. Negative work in equals
+          negative potential energy out, for every finite \(r\), not just the specific one you
+          happen to be standing at.
+        </p>
+        <p>
+          Equivalently: whatever the sign of the force, \(U(r)\) is the potential energy
+          <em>gained</em> in falling from the reference point down to \(r\). Falling toward
+          something that attracts you is a one-way trip toward lower energy, so \(U\) has to come
+          out negative. Flip gravity to a hypothetical repulsive force, \(F(r) = +GMm/r^2\), redo
+          the same integral, and the sign flips with it:
+        </p>
+        <p>\[ U(r) = \frac{GMm}{r} \]</p>
+        <p>
+          positive at every finite \(r\), because now the external agent has to <em>push</em> the
+          object inward against the repulsion, doing positive work the whole way. This isn't
+          hypothetical for long, either &mdash; it's exactly Coulomb's law between two charges of
+          the same sign, \(U = kQq/r > 0\), while opposite charges attract and give
+          \(U = -k|Qq|/r\), the same story as gravity. The sign was never really about gravity
+          specifically. It's about attraction versus repulsion, with "attractive" as the special
+          case that happens to describe every mass in the universe.
+        </p>
+
+        <h2><span class="prompt">$</span> three ways to get here</h2>
+
+        <p>
+          I've now derived \(U(r) = -GMm/r\) at three different levels of machinery over the
+          years, each one subsuming the last. It's worth walking through all three, because the
+          first is the one that actually impressed me.
+        </p>
+
+        <h3>1. Without calculus &mdash; sum of small steps</h3>
+        <p>
+          This is the method my 11th-grade textbook uses, and it's a genuinely clever piece of
+          pre-calculus reasoning: no derivatives, no integral sign, just algebra and a well-chosen
+          approximation.
+        </p>
+        <figure class="essay-diagram">
+          <svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A mass m at successive radial distances r1 through rN from a planet's center, split into small steps of size delta r, receding toward infinity">
+            <circle cx="52" cy="88" r="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="52" y="93" text-anchor="middle" font-size="13" fill="currentColor" font-family="var(--font-mono)">M</text>
+            <line x1="90" y1="88" x2="595" y2="88" stroke="currentColor" stroke-width="1" stroke-dasharray="1 4"/>
+
+            <rect x="152" y="66" width="14" height="14" fill="var(--accent)"/>
+            <text x="159" y="65" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">m</text>
+            <line x1="159" y1="80" x2="159" y2="96" stroke="currentColor" stroke-width="1.5"/>
+            <text x="159" y="116" text-anchor="middle" font-size="13" fill="currentColor" font-family="var(--font-mono)">r&#8321;</text>
+
+            <path d="M159 52 Q217 38 275 52" fill="none" stroke="currentColor" stroke-width="1"/>
+            <text x="217" y="34" text-anchor="middle" font-size="12" fill="var(--fg-dim)" font-family="var(--font-mono)">&#916;r</text>
+
+            <line x1="275" y1="80" x2="275" y2="96" stroke="currentColor" stroke-width="1.5"/>
+            <text x="275" y="116" text-anchor="middle" font-size="13" fill="currentColor" font-family="var(--font-mono)">r&#8322;</text>
+
+            <line x1="360" y1="80" x2="360" y2="96" stroke="currentColor" stroke-width="1.5"/>
+            <text x="360" y="116" text-anchor="middle" font-size="13" fill="currentColor" font-family="var(--font-mono)">r&#8323;</text>
+
+            <text x="430" y="93" text-anchor="middle" font-size="15" fill="var(--fg-dim)" font-family="var(--font-mono)">&#8942;</text>
+
+            <line x1="490" y1="80" x2="490" y2="96" stroke="currentColor" stroke-width="1.5"/>
+            <text x="490" y="116" text-anchor="middle" font-size="12" fill="currentColor" font-family="var(--font-mono)">r&#8345;&#8331;&#8321;</text>
+
+            <line x1="555" y1="80" x2="555" y2="96" stroke="currentColor" stroke-width="1.5"/>
+            <text x="555" y="116" text-anchor="middle" font-size="13" fill="currentColor" font-family="var(--font-mono)">r&#8345;</text>
+
+            <path d="M555 88 L598 88 M590 82 L598 88 L590 94" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="618" y="93" text-anchor="middle" font-size="15" fill="var(--accent)" font-family="var(--font-mono)">&#8734;</text>
+          </svg>
+          <figcaption>Fig. &mdash; the path from the surface out to infinity, cut into N small steps.</figcaption>
+        </figure>
+        <p>
+          Cut the trip from \(r_1\) out to some far point \(r_N\) into \(N\!-\!1\) small hops of
+          size \(\Delta r\). Over any one hop, from \(r_i\) to \(r_{i+1}\), the force isn't
+          constant &mdash; it's an inverse-square law &mdash; but over a small enough step it's
+          close enough to constant that you can approximate the work as force times distance,
+          \(\Delta W = F_{av}\, \Delta r\), using some suitable "average" force for that step.
+        </p>
+        <p>
+          The trick is in picking \(F_{av}\). Take it at the <em>geometric</em> mean distance,
+          \(r_{av}\) defined by \(r_{av}^2 = r_i\, r_{i+1}\), rather than the arithmetic mean.
+          You can get there from the arithmetic mean with nothing but algebra: write
+          \(r_{av} = (r_i + r_{i+1})/2\), substitute \(r_{i+1} = r_i + \Delta r\), square it, and
+          throw away the \(\Delta r^2\) term as negligible for a small enough step &mdash; the
+          same "small enough that its square doesn't matter" move calculus formalizes with limits,
+          done here by hand instead. What falls out is \(r_{av}^2 \approx r_i\, r_{i+1}\), and
+          that's exactly the substitution that makes everything else telescope. With
+          \(F_{av} = GMm / r_{av}^2\),
+        </p>
+        <p>\[
+          \Delta W_{i \to i+1} = \frac{GMm}{r_i\, r_{i+1}}(r_{i+1} - r_i) = GMm\left(\frac{1}{r_i} - \frac{1}{r_{i+1}}\right)
+        \]</p>
+        <p>
+          Write that out for every hop and add them all up. Every interior term appears once with
+          a plus and once with a minus, and cancels:
+        </p>
+        <p>\[
+          \Delta W_{1 \to N} = GMm\left[\left(\frac{1}{r_1}-\frac{1}{r_2}\right)+\left(\frac{1}{r_2}-\frac{1}{r_3}\right)+\cdots+\left(\frac{1}{r_{N-1}}-\frac{1}{r_N}\right)\right] = GMm\left(\frac{1}{r_1} - \frac{1}{r_N}\right)
+        \]</p>
+        <p>
+          Send the far endpoint to infinity, \(r_N \to \infty\), so \(1/r_N \to 0\), and set the
+          near endpoint to the planet's surface, \(r_1 = R\):
+        </p>
+        <p>\[ \Delta W_{R \to \infty} = \frac{GMm}{R} \]</p>
+        <p>
+          &mdash; the work needed to remove the mass from the surface out to infinity. The book
+          then makes the same move Amna and I both had to sit with: this is work done <em>against</em>
+          gravity, so by the definition of potential energy it's recorded with a minus sign,
+          giving \(U = -GMm/R\) at the surface, and \(U(r) = -GMm/r\) in general. No limits, no
+          derivatives &mdash; just a clever choice of average and a sum that collapses on itself.
+        </p>
+        <div class="source-box">
+          <div class="source-tag">source</div>
+          <cite>Physics&ndash;XI</cite> (Khyber Pakhtunkhwa Textbook Board), Unit 4 &ldquo;Work and
+          Energy,&rdquo; &sect;4.6 &ldquo;Absolute Potential Energy,&rdquo; pp.&nbsp;130&ndash;134.
+          The telescoping-sum argument above is theirs; I've only renamed a couple of variables
+          for consistency with the rest of this page. (Their printed eq.&nbsp;4.9, defining the
+          potential at a general point \(r\), literally reads \(V(r) = -GM_e/R_e\) &mdash; almost
+          certainly a typesetting slip for \(-GM_e/r\), since the surrounding sentence explicitly
+          says "at that point which is at distance \(r\)." Old habits: I still can't read past a
+          hole like that without flagging it.)
+        </div>
+
+        <h3>2. Ordinary calculus</h3>
+        <p>
+          Shrink \(\Delta r \to 0\) and let \(N \to \infty\), and the sum above becomes exactly the
+          integral from the section before &mdash; the geometric-mean trick was doing, by hand,
+          precisely what the limit does automatically:
+        </p>
+        <p>\[ U(r) - U(r_0) = -\int_{r_0}^{r} F(r')\, dr' \]</p>
+        <p>
+          This is the version I met properly once calculus was on the table, and it's the one
+          most textbooks jump straight to &mdash; skipping the sum-of-steps picture entirely,
+          which is a shame, since it's the sum that actually explains where the integral <em>comes
+          from</em> instead of just asserting it.
+        </p>
+
+        <h3>3. Vector calculus &mdash; the general case</h3>
+        <p>
+          Both versions above quietly assumed the mass moves straight along the radial line. The
+          fully general statement doesn't need that. A force field \(\vec F(\vec r)\) is
+          <em>conservative</em> &mdash; meaning potential energy is even well-defined for it in the
+          first place &mdash; when it can be written as the negative gradient of some scalar field:
+        </p>
+        <p>\[ \vec F(\vec r) = -\nabla U(\vec r) \]</p>
+        <p>
+          Gravity, being central and spherically symmetric, is conservative, and the line integral
+          of \(\vec F\) between two points comes out identical no matter which path you take
+          between them &mdash; straight in, a wide spiral, doesn't matter:
+        </p>
+        <p>\[ U(\vec r) - U(\vec r_0) = -\int_{\vec r_0}^{\vec r} \vec F(\vec r\,') \cdot d\vec l \]</p>
+        <p>
+          which is exactly the earlier integral, just no longer restricted to a radial path. Run
+          it in reverse and differentiate \(U(r) = -GMm/r\) to check the whole thing is consistent:
+        </p>
+        <p>\[
+          -\nabla\!\left(-\frac{GMm}{r}\right) = -\frac{GMm}{r^2}\,\hat r = \vec F(r)
+        \]</p>
+        <p>
+          &mdash; Newton's law of gravitation, recovered from the potential you started with. This
+          is the version I've come back to the most since &mdash; the same negative sign, the same
+          reference point at infinity, just stated in a way that no longer cares what path, or
+          even what force law, you're working with. Every level here is the same idea; each one
+          just stops assuming something the last one needed.
+        </p>
+
+        <div class="essay-sign-off">
+          Hope this helped &mdash; and if you're Amna reading this later, feel free to ask any
+          questions you may have. Anyone else too.
+        </div>
+
+      </div>
+
+      <div class="back-links">
+        <a href="./">&larr; more notes</a>
+        <a href="../">home</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div>OSMAN.SYS notes // &copy; 2026</div>
+  </footer>
+
+  <script src="notes.js"></script>
+
+  <!-- KaTeX auto-render: parses \( \) and \[ \] in the rendered text and typesets them in place -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js" integrity="sha384-ykMNcWQhhTUb0YV9SPpPUFURHZ+tWmubkakGBP+OgNK/UXdO2gtzglWx0Rj9hnO3" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+</body>
+</html>
