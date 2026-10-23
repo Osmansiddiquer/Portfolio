@@ -13,7 +13,7 @@
      3. Boot sequence
      4. Matrix rain
      5. Hero typewriter
-     6. Scroll reveal + skill bars
+     6. Scroll reveal
      7. Theme cycling
      8. Click particles
      9. Link hover sounds
@@ -84,6 +84,11 @@ const MUSIC_POS_KEY = 'osmansys_music_pos';
 function getStoredMusicPref() {
   try { return localStorage.getItem(MUSIC_KEY) === '1'; } catch (e) { return false; }
 }
+// True only if the visitor explicitly turned music off (unset = first visit,
+// which should still start on the first gesture).
+function isMusicMuted() {
+  try { return localStorage.getItem(MUSIC_KEY) === '0'; } catch (e) { return false; }
+}
 function setStoredMusicPref(on) {
   try { localStorage.setItem(MUSIC_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ }
 }
@@ -137,13 +142,19 @@ function startMusic() {
   bgMusic.volume = BG_MUSIC_VOL;
   seekToStoredPosition();
   const p = bgMusic.play();
-  if (p && p.catch) p.catch(() => {}); // autoplay can still be blocked; the
-                                        // gesture handler below retries it
-  musicOn = true;
-  musicStarted = true;
-  setStoredMusicPref(true);
-  setMusicLabel();
-  showMusicCredit();
+  const onStarted = () => {
+    musicOn = true;
+    musicStarted = true;
+    setStoredMusicPref(true);
+    setMusicLabel();
+    showMusicCredit();
+  };
+  if (p && p.then) {
+    // Only flip to ON once playback really began; a blocked play() (e.g. the
+    // gesture didn't count as user activation) must leave the label OFF.
+    return p.then(onStarted, () => {});
+  }
+  onStarted();
 }
 
 function toggleMusic() {
@@ -162,18 +173,21 @@ function toggleMusic() {
 // or it's already actually playing — checking bgMusic.paused rather than
 // just musicStarted means a blocked autoplay attempt gets retried here
 // instead of being permanently given up on).
+const MUSIC_GESTURES = ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown'];
 function primeMusicOnFirstGesture(e) {
-  if (musicOn && !bgMusic.paused) return;
-  if (!getStoredMusicPref()) return;
+  if (musicOn && !bgMusic.paused) {
+    MUSIC_GESTURES.forEach(t => window.removeEventListener(t, primeMusicOnFirstGesture));
+    return;
+  }
+  if (isMusicMuted()) return;
   // If the first gesture IS the music button, let its own handler decide
   // (otherwise we'd start here and the button click would toggle it back off).
   if (e && e.target && e.target.closest && e.target.closest('#music-btn')) return;
-  window.removeEventListener('pointerdown', primeMusicOnFirstGesture);
-  window.removeEventListener('keydown', primeMusicOnFirstGesture);
+  // Not every gesture counts as user activation (pointerdown, modifier keys),
+  // so keep listening until play() actually succeeds.
   startMusic();
 }
-window.addEventListener('pointerdown', primeMusicOnFirstGesture);
-window.addEventListener('keydown', primeMusicOnFirstGesture);
+MUSIC_GESTURES.forEach(t => window.addEventListener(t, primeMusicOnFirstGesture));
 
 // ========== 3. BOOT SEQUENCE ==========
 const bootLines = [
@@ -286,18 +300,12 @@ function typeWriter() {
   }
 }
 
-// ========== 6. SCROLL REVEAL + SKILL BARS ==========
+// ========== 6. SCROLL REVEAL ==========
 function initScrollReveal() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        // Animate skill bars
-        if (entry.target.id === 'skills') {
-          entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
-            bar.style.width = bar.dataset.pct + '%';
-          });
-        }
       }
     });
   }, { threshold: 0.15 });

@@ -12,7 +12,6 @@
      7. Section headers
      8. About
      9. Experience timeline
-    10. Skills
     11. Projects
     12. Education
     13. Contact / footer
@@ -222,16 +221,6 @@ section.visible {
   position: relative;
 }
 
-.ascii-art {
-  font-family: var(--font-main);
-  font-size: 14px;
-  color: var(--fg-dim);
-  line-height: 1.2;
-  margin-bottom: 20px;
-  white-space: pre;
-  overflow: hidden;
-}
-
 .hero-name {
   font-family: var(--font-pixel);
   font-size: 28px;
@@ -427,64 +416,6 @@ section.visible {
   margin-top: 8px;
 }
 
-/* ========== 10. SKILLS ========== */
-.skills-container {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skill-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.skill-name {
-  min-width: 120px;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  color: var(--fg);
-  text-align: right;
-}
-
-.skill-bar-bg {
-  flex: 1;
-  height: 18px;
-  border: 1px solid var(--fg-dim);
-  position: relative;
-  overflow: hidden;
-}
-
-.skill-bar-fill {
-  height: 100%;
-  background: var(--fg);
-  width: 0%;
-  transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  position: relative;
-}
-
-.skill-bar-fill::after {
-  content: '';
-  position: absolute;
-  right: 0; top: 0;
-  width: 4px; height: 100%;
-  background: var(--fg-bright);
-  animation: barPulse 1s infinite;
-}
-
-@keyframes barPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
-.skill-pct {
-  min-width: 40px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  color: var(--fg-dim);
-}
-
 /* ========== 11. PROJECTS ========== */
 .projects-grid {
   display: grid;
@@ -531,11 +462,20 @@ section.visible {
   line-height: 1.4;
 }
 
-.project-card .proj-stars {
-  margin-top: 8px;
-  font-size: 16px;
-  color: var(--accent);
+/* Cards with both a live deployment and a source repo */
+.project-card .proj-links {
+  margin-top: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
 }
+.project-card .proj-links .proj-src {
+  color: var(--fg-dim);
+  text-decoration: none;
+}
+.project-card .proj-links .proj-src:hover { color: var(--fg-bright); }
 
 /* ========== 12. EDUCATION ========== */
 .edu-item {
@@ -826,7 +766,6 @@ body.touch #game-dpad {
   #contact .contact-grid { grid-template-columns: 1fr; }
   .hero-name { font-size: 18px; }
   .hero-title { font-size: 20px; }
-  .ascii-art { font-size: 8px; }
   main { padding: 96px 14px 40px; }
 
   /* navbar: keep brand + controls on top, scroll the links underneath so the

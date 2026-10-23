@@ -48,9 +48,8 @@
     <div class="nav-left">OSMAN.SYS</div>
     <div class="nav-links">
       <a href="#about">about</a>
-      <a href="#experience">xp</a>
-      <a href="#skills">skills</a>
       <a href="#projects">projects</a>
+      <a href="#experience">xp</a>
       <a href="#education">edu</a>
       <a href="#contact">contact</a>
       <a href="notes/">notes</a>
@@ -65,13 +64,6 @@
   <main>
     <!-- HERO -->
     <section id="hero" class="visible">
-      <div class="ascii-art" id="ascii-hero">
- ___  ____  __  __    _    _   _
-/ _ \/ ___||  \/  |  / \  | \ | |
-| | | \___ \| |\/| | / _ \ |  \| |
-| |_| |___) | |  | |/ ___ \| |\  |
-\___/|____/|_|  |_/_/   \_\_| \_|
-      </div>
       <h1 class="hero-name glitch">OSMAN SIDDIQUE</h1>
       <p class="hero-title">> CTO @ <span style="color:var(--accent)">Sciloop</span> (YC F25) | MIT CS&E '26</p>
       <div id="typed-text"><span class="cursor"></span></div>
@@ -111,6 +103,60 @@
       </div>
     </section>
 
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="prompt">$</span> ls ~/PROJECTS
+      </div>
+      <div class="projects-grid">
+        <div class="project-card pong-card" onclick="OsmanPong.open()" title="run pong in the browser">
+          <span class="proj-lang">C → WASM</span>
+          <div class="proj-name">Pong <span class="proj-runnable">▶ playable</span><span class="proj-pc-only">▶ play on PC</span></div>
+          <div class="proj-desc">Console Pong written in plain C — compiled to WebAssembly and rendered live on a WebGL terminal<span class="pong-desc-desktop">, right here in the site. Click to boot the binary.</span><span class="pong-desc-mobile">. <span class="pong-pc-hint">Open this site on a desktop to play it in the browser.</span> Tap for the source ↗</span></div>
+          <div class="pong-card-actions">
+            <button class="proj-run" onclick="event.stopPropagation(); OsmanPong.open()">▶ run pong.exe</button>
+            <a class="proj-src" href="https://github.com/Osmansiddiquer/pong" target="_blank" onclick="event.stopPropagation()">source ↗</a>
+          </div>
+        </div>
+        <a class="project-card" href="https://github.com/Osmansiddiquer/Game-Engine" target="_blank">
+          <span class="proj-lang">C++</span>
+          <div class="proj-name">Game Engine</div>
+          <div class="proj-desc">OOP-based 2D game engine built from scratch in C++ as a 3-person team project.</div>
+        </a>
+        <a class="project-card" href="https://github.com/Osmansiddiquer/2D-Inverse-Kinematic-Animation" target="_blank">
+          <span class="proj-lang">JavaScript</span>
+          <div class="proj-name">2D Inverse Kinematics</div>
+          <div class="proj-desc">Real-time 2D inverse kinematics solving servo-motor angles from target coordinates, with a live interactive demo.</div>
+        </a>
+        <div class="project-card" onclick="window.open('https://osmansiddiquer.github.io/Fluxion/', '_blank')" title="open the live demo">
+          <span class="proj-lang">TypeScript</span>
+          <div class="proj-name">Fluxion</div>
+          <div class="proj-desc">A Desmos-like grapher built for ordinary differential equations — any-order and coupled ODEs solved numerically, plus implicit and polar curves, inequalities, and inspection of extrema, roots, and intersections.</div>
+          <div class="proj-links">
+            <a class="proj-src" href="https://github.com/Osmansiddiquer/Fluxion" target="_blank" onclick="event.stopPropagation()">source ↗</a>
+          </div>
+        </div>
+        <div class="project-card" onclick="window.open('https://nanospeaker-web.vercel.app/', '_blank')" title="open the live demo">
+          <span class="proj-lang">Python</span>
+          <div class="proj-name">NanoSpeaker</div>
+          <div class="proj-desc">A 382M sparse-MoE language model (73M active per token) pretrained, fine-tuned, and RL'd end to end on a single 4 GB laptop GPU, with custom Triton kernels.</div>
+          <div class="proj-links">
+            <a class="proj-src" href="https://github.com/Osmansiddiquer/nanospeaker" target="_blank" onclick="event.stopPropagation()">source ↗</a>
+          </div>
+        </div>
+        <a class="project-card" href="https://github.com/Sciloop-Labs/LitFinder" target="_blank">
+          <span class="proj-lang">Python</span>
+          <div class="proj-name">LitFinder</div>
+          <div class="proj-desc">Sciloop Labs — a modular agentic pipeline that searches, extracts, and ranks research papers from a natural-language query: Gemini-generated criteria, Semantic Scholar retrieval, and VoyageAI embeddings + reranking over a cached FAISS index.</div>
+        </a>
+        <a class="project-card" href="https://github.com/Osmansiddiquer/CS336" target="_blank">
+          <span class="proj-lang">Python</span>
+          <div class="proj-name">LLM From Scratch</div>
+          <div class="proj-desc">Stanford CS336 — building a language model from the ground up: BPE tokenizer, word2vec, and training internals implemented from scratch.</div>
+        </a>
+      </div>
+    </section>
+
     <!-- EXPERIENCE -->
     <section id="experience">
       <div class="section-header">
@@ -141,120 +187,6 @@
           <div class="date">Jun 2024 - Sep 2024 // Islamabad, Pakistan</div>
           <div class="desc">Remote sensing research - AI-driven forest segmentation using the MajorTOM dataset.</div>
         </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-header">
-        <span class="prompt">$</span> SKILL_TREE
-      </div>
-      <div class="skills-container">
-        <div class="skill-row">
-          <span class="skill-name">Python</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="95"></div></div>
-          <span class="skill-pct">95%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">C / C++</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="90"></div></div>
-          <span class="skill-pct">90%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">JavaScript</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="85"></div></div>
-          <span class="skill-pct">85%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">TypeScript</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
-          <span class="skill-pct">80%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">React</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
-          <span class="skill-pct">80%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">PyTorch</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="85"></div></div>
-          <span class="skill-pct">85%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">Docker</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="75"></div></div>
-          <span class="skill-pct">75%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">MongoDB</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="70"></div></div>
-          <span class="skill-pct">70%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">Blender</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="65"></div></div>
-          <span class="skill-pct">65%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">Unity</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="60"></div></div>
-          <span class="skill-pct">60%</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-header">
-        <span class="prompt">$</span> ls ~/PROJECTS
-      </div>
-      <div class="projects-grid">
-        <div class="project-card pong-card" onclick="OsmanPong.open()" title="run pong in the browser">
-          <span class="proj-lang">C → WASM</span>
-          <div class="proj-name">Pong <span class="proj-runnable">▶ playable</span><span class="proj-pc-only">▶ play on PC</span></div>
-          <div class="proj-desc">Console Pong written in plain C — compiled to WebAssembly and rendered live on a WebGL terminal<span class="pong-desc-desktop">, right here in the site. Click to boot the binary.</span><span class="pong-desc-mobile">. <span class="pong-pc-hint">Open this site on a desktop to play it in the browser.</span> Tap for the source ↗</span></div>
-          <div class="proj-stars">* 1</div>
-          <div class="pong-card-actions">
-            <button class="proj-run" onclick="event.stopPropagation(); OsmanPong.open()">▶ run pong.exe</button>
-            <a class="proj-src" href="https://github.com/Osmansiddiquer/pong" target="_blank" onclick="event.stopPropagation()">source ↗</a>
-          </div>
-        </div>
-        <a class="project-card" href="https://github.com/Osmansiddiquer/Game-Engine" target="_blank">
-          <span class="proj-lang">C++</span>
-          <div class="proj-name">Game Engine</div>
-          <div class="proj-desc">OOP-based 2D game engine built from scratch in C++ as a 3-person team project.</div>
-        </a>
-        <a class="project-card" href="https://github.com/Osmansiddiquer/2D-Inverse-Kinematic-Animation" target="_blank">
-          <span class="proj-lang">JavaScript</span>
-          <div class="proj-name">2D Inverse Kinematics</div>
-          <div class="proj-desc">Real-time 2D inverse kinematics solving servo-motor angles from target coordinates, with a live interactive demo.</div>
-        </a>
-        <a class="project-card" href="https://github.com/Osmansiddiquer/looplets-demo-impl" target="_blank">
-          <span class="proj-lang">Python</span>
-          <div class="proj-name">Looplets</div>
-          <div class="proj-desc">From-scratch implementation of the Looplets language for representing and iterating over sparse tensors, based on the original research paper.</div>
-        </a>
-        <a class="project-card" href="https://github.com/Sciloop-Labs/LitFinder" target="_blank">
-          <span class="proj-lang">Python</span>
-          <div class="proj-name">LitFinder</div>
-          <div class="proj-desc">Sciloop Labs — a modular agentic pipeline that searches, extracts, and ranks research papers from a natural-language query: Gemini-generated criteria, Semantic Scholar retrieval, and VoyageAI embeddings + reranking over a cached FAISS index.</div>
-          <div class="proj-stars">* 1</div>
-        </a>
-        <a class="project-card" href="https://github.com/Osmansiddiquer/CS336" target="_blank">
-          <span class="proj-lang">Python</span>
-          <div class="proj-name">LLM From Scratch</div>
-          <div class="proj-desc">Stanford CS336 — building a language model from the ground up: BPE tokenizer, word2vec, and training internals implemented from scratch.</div>
-        </a>
-        <a class="project-card" href="https://github.com/Osmansiddiquer/MajorTOM-Dataset-For-Forest-Segmentation" target="_blank">
-          <span class="proj-lang">Jupyter</span>
-          <div class="proj-name">Forest Segmentation Dataset</div>
-          <div class="proj-desc">Research-grade pipeline preparing MajorTOM satellite imagery for self-supervised forest segmentation — distributed metadata processing and a streaming PyTorch dataset.</div>
-        </a>
-        <a class="project-card" href="https://github.com/Osmansiddiquer/Protein-Visualization-App" target="_blank">
-          <span class="proj-lang">Python</span>
-          <div class="proj-name">ESMFold Protein Predictor</div>
-          <div class="proj-desc">Deployed Streamlit app that predicts and visualizes 3D protein structures from a sequence using Meta's ESM-2 / ESMFold model.</div>
-        </a>
       </div>
     </section>
 
